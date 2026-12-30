@@ -1,0 +1,27 @@
+name: tests
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Configure (Release)
+        run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+
+      - name: Build
+        run: cmake --build build -j 4
+
+      - name: Run all tests
+        run: ctest --test-dir build --output-on-failure
+
+      - name: Grade the three trays (the reviewer reads these lines)
+        run: |
+          for f in data/trays/*.ppm; do ./build/trayscan "$f" data/varieties.csv output; done
+
+      - name: Fingerprints of the provided test files
+        run: sha256sum tests/tinytest.hpp tests/test_image.cpp tests/test_components.cpp tests/test_measure.cpp tests/test_grade.cpp tests/test_trays.cpp

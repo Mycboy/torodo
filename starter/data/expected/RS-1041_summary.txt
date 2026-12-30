@@ -1,0 +1,1 @@
+sample=RS-1041 variety=MSR-SL whole=80 broken=21 broken_pct=20.8 discoloured=6 foreign=2 clusters=3 cluster_grains=7 dust=8 edge=5
